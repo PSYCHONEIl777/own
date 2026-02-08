@@ -1,0 +1,332 @@
+<!DOCTYPE html> 
+ <html lang="zh-CN"> 
+ <head> 
+     <meta charset="UTF-8"> 
+     <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+     <title>25SS Three Trends Overview</title> 
+     <script src="https://cdn.tailwindcss.com"></script> 
+     <link rel="preconnect" href="https://fonts.googleapis.com"> 
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet"> 
+     <style> 
+         body { 
+             font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif; 
+             background-color: #e5e7eb; 
+             display: flex; 
+             justify-content: center; 
+             align-items: center; 
+             min-height: 100vh; 
+             margin: 0; 
+             -webkit-font-smoothing: antialiased; 
+         } 
+         #slide { 
+             width: 1280px; 
+             height: 720px; 
+             background-color: white; 
+             box-shadow: 0 10px 40px rgba(0,0,0,0.08); 
+             position: relative; 
+             overflow: hidden; 
+             display: flex; 
+             flex-direction: column; 
+             padding: 40px; 
+         } 
+         /* Grid Layout */ 
+         .grid-container { 
+             display: grid; 
+             grid-template-columns: repeat(3, 1fr); 
+             gap: 24px; 
+             height: 100%; 
+             margin-top: 20px; 
+         } 
+         .trend-card { 
+             border-radius: 12px; 
+             display: flex; 
+             flex-direction: column; 
+             overflow: hidden; 
+             border: 1px solid; 
+             background: linear-gradient(to bottom, #ffffff, #fafafa); 
+         } 
+         .tag-pill { 
+             font-size: 10px; 
+             font-weight: 800; 
+             text-transform: uppercase; 
+             letter-spacing: 0.05em; 
+             padding: 4px 8px; 
+             border-radius: 4px; 
+             display: inline-block; 
+         } 
+         /* Design Point Item Style */ 
+         .design-point { 
+             margin-bottom: 8px; /* Reduced slightly to fit 4 items */ 
+             padding-left: 10px; 
+             border-left-width: 3px; 
+         } 
+         .point-title { 
+             font-size: 13px; /* Slightly smaller for density */ 
+             font-weight: 700; 
+             color: #1f2937; /* gray-800 */ 
+             line-height: 1.2; 
+         } 
+         .point-subtitle { 
+             font-size: 11px; 
+             color: #6b7280; /* gray-500 */ 
+             margin-top: 1px; 
+             font-weight: 400; 
+             line-height: 1.3; 
+         } 
+     </style> 
+ </head> 
+ <body> 
+ 
+     <div id="slide"> 
+         <!-- Header --> 
+         <header class="flex justify-between items-end border-b border-gray-200 pb-4 mb-2"> 
+             <div> 
+                 <div class="flex items-center gap-2 mb-1"> 
+                     <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">25SS Strategy Overview</span> 
+                 </div> 
+                 <h1 class="text-3xl font-bold text-gray-900 leading-none"> 
+                     差异化布局：稳固训练基本盘，引爆中性通勤，重塑女性机能 
+                 </h1> 
+             </div> 
+             <div class="text-right"> 
+                 <p class="text-sm text-gray-500">基于 24SS-25SS 市场数据验证</p> 
+             </div> 
+         </header> 
+ 
+         <!-- Main Content Grid --> 
+         <div class="grid-container"> 
+ 
+             <!-- Card 1: Neutral Commuter (Green) --> 
+             <div class="trend-card border-emerald-200 relative"> 
+                 <div class="h-1.5 w-full bg-emerald-500 absolute top-0 left-0"></div> 
+                 
+                 <!-- Card Header --> 
+                 <div class="p-5 pb-3 border-b border-emerald-50 bg-emerald-50/30"> 
+                     <div class="flex justify-between items-start mb-2"> 
+                         <div class="p-2 bg-emerald-100 rounded-lg text-emerald-700"> 
+                             <!-- Icon: Briefcase/Building --> 
+                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg> 
+                         </div> 
+                         <span class="tag-pill bg-emerald-100 text-emerald-800">Growth Star</span> 
+                     </div> 
+                     <h2 class="text-xl font-bold text-gray-900">中性极简无界通勤</h2> 
+                     <p class="text-xs text-gray-500 font-medium mt-1">Neutral Minimalist Borderless Commute</p> 
+                     
+                     <!-- Keywords --> 
+                     <div class="flex flex-wrap gap-1.5 mt-2"> 
+                         <span class="px-2 py-0.5 rounded text-[10px] bg-white border border-emerald-200 text-emerald-700 font-bold">中性 Unisex</span> 
+                         <span class="px-2 py-0.5 rounded text-[10px] bg-white border border-emerald-200 text-emerald-700 font-bold">无痕 Seamless</span> 
+                         <span class="px-2 py-0.5 rounded text-[10px] bg-white border border-emerald-200 text-emerald-700 font-bold">隐形科技</span> 
+                     </div> 
+                 </div> 
+ 
+                 <!-- Card Body --> 
+                 <div class="p-5 flex-1 flex flex-col gap-3"> 
+                     <!-- Concept --> 
+                     <div> 
+                         <div class="text-xs font-bold text-emerald-600 uppercase mb-1">Core Concept</div> 
+                         <p class="text-xs text-gray-700 leading-snug font-medium text-justify"> 
+                             模糊性别特征，兼顾包容性与体面感。将功能内核隐藏于天然质感之下，打造“看不见的高级”。 
+                         </p> 
+                     </div> 
+ 
+                     <!-- Design Details (Structured) --> 
+                     <div class="flex-1"> 
+                         <div class="text-xs font-bold text-gray-400 uppercase mb-2">Design Details</div> 
+                         
+                         <div class="design-point border-emerald-400"> 
+                             <div class="point-title">版型重构 (Silhouette)</div> 
+                             <div class="point-subtitle">微廓形箱式剪裁 / 落肩设计 / 遮肉显瘦</div> 
+                         </div> 
+ 
+                         <div class="design-point border-emerald-400"> 
+                             <div class="point-title">面料科技 (Fabric Tech)</div> 
+                             <div class="point-subtitle">银离子抗菌 / 接触凉感 / 仿棉哑光质感</div> 
+                         </div> 
+ 
+                         <div class="design-point border-emerald-400"> 
+                             <div class="point-title">隐形科技 (Invisible Tech)</div> 
+                             <div class="point-subtitle">腋下隐藏透气 / 领口热压无痕工艺</div> 
+                         </div> 
+                         
+                         <div class="design-point border-emerald-400"> 
+                             <div class="point-title">极简细节 (Minimalist)</div> 
+                             <div class="point-subtitle">隐形门襟 / 同色系Logo / 黑色隐形反光</div> 
+                         </div> 
+                     </div> 
+ 
+                     <!-- Data Validation --> 
+                     <div class="bg-emerald-50 rounded-lg p-2 border border-emerald-100 mt-auto"> 
+                         <div class="flex justify-between items-center mb-1"> 
+                             <div class="text-[10px] font-bold text-emerald-800 uppercase">Category Explosion</div> 
+                             <div class="text-[9px] font-medium text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">Commuter Scenario</div> 
+                         </div> 
+                         <div class="flex justify-between items-end"> 
+                             <div> 
+                                 <div class="text-[10px] text-emerald-600 font-medium">中性 TS</div> 
+                                 <div class="text-xl font-black text-emerald-600 leading-none">+260%</div> 
+                             </div> 
+                             <div class="text-right"> 
+                                 <div class="text-[10px] text-emerald-600 font-medium">中性 POLO</div> 
+                                 <div class="text-xl font-black text-emerald-600 leading-none">+326%</div> 
+                             </div> 
+                         </div> 
+                     </div> 
+                 </div> 
+             </div> 
+ 
+             <!-- Card 2: Feminine Tech (Rose) --> 
+             <div class="trend-card border-rose-200 relative"> 
+                 <div class="h-1.5 w-full bg-rose-500 absolute top-0 left-0"></div> 
+                 
+                 <!-- Card Header --> 
+                 <div class="p-5 pb-3 border-b border-rose-50 bg-rose-50/30"> 
+                     <div class="flex justify-between items-start mb-2"> 
+                         <div class="p-2 bg-rose-100 rounded-lg text-rose-700"> 
+                             <!-- Icon: Magic/Sparkles --> 
+                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg> 
+                         </div> 
+                         <span class="tag-pill bg-rose-100 text-rose-800">New Frontier</span> 
+                     </div> 
+                     <h2 class="text-xl font-bold text-gray-900">女性化修身轻塑形</h2> 
+                     <p class="text-xs text-gray-500 font-medium mt-1">Feminine Slim Light Sculpting</p> 
+ 
+                     <!-- Keywords --> 
+                     <div class="flex flex-wrap gap-1.5 mt-2"> 
+                         <span class="px-2 py-0.5 rounded text-[10px] bg-white border border-rose-200 text-rose-700 font-bold">扬长避短 Sculpt</span> 
+                         <span class="px-2 py-0.5 rounded text-[10px] bg-white border border-rose-200 text-rose-700 font-bold">比例感 Proportion</span> 
+                         <span class="px-2 py-0.5 rounded text-[10px] bg-white border border-rose-200 text-rose-700 font-bold">轻修身 Slim</span> 
+                     </div> 
+                 </div> 
+ 
+                 <!-- Card Body --> 
+                 <div class="p-5 flex-1 flex flex-col gap-3"> 
+                     <!-- Concept --> 
+                     <div> 
+                         <div class="text-xs font-bold text-rose-600 uppercase mb-1">Core Concept</div> 
+                         <p class="text-xs text-gray-700 leading-snug font-medium text-justify"> 
+                             设计核心在于“扬长避短”。通过结构优化身材比例（显高/显瘦/直角肩），兼顾机能舒适度。 
+                         </p> 
+                     </div> 
+ 
+                     <!-- Design Details (Structured) --> 
+                     <div class="flex-1"> 
+                         <div class="text-xs font-bold text-gray-400 uppercase mb-2">Design Details</div> 
+                         
+                         <div class="design-point border-rose-400"> 
+                             <div class="point-title">显瘦版型 (Silhouette)</div> 
+                             <div class="point-subtitle">短款拉高腰线 / 正肩设计显背薄</div> 
+                         </div> 
+ 
+                         <div class="design-point border-rose-400"> 
+                             <div class="point-title">遮肉细节 (Soft Structure)</div> 
+                             <div class="point-subtitle">腰部扭结遮小腹 / 侧边抽绳调节松紧</div> 
+                         </div> 
+ 
+                         <div class="design-point border-rose-400"> 
+                             <div class="point-title">精致领口 (Neckline)</div> 
+                             <div class="point-subtitle">小V领修饰天鹅颈 / 细窄门襟拒绝宽大</div> 
+                         </div> 
+ 
+                         <div class="design-point border-rose-400"> 
+                             <div class="point-title">亲肤触感 (Tactility)</div> 
+                             <div class="point-subtitle">高弹软糯不紧绷 / 裸感穿着体验</div> 
+                         </div> 
+                     </div> 
+ 
+                     <!-- Data Validation --> 
+                     <div class="bg-rose-50 rounded-lg p-2 border border-rose-100 mt-auto"> 
+                         <div class="text-[10px] font-bold text-rose-800 uppercase mb-1">Design Growth (25SS)</div> 
+                         <div class="flex justify-between items-center text-rose-700 font-bold text-sm"> 
+                             <div class="flex flex-col items-center"><span class="text-[10px] font-normal text-rose-500">扭结</span><span>+397%</span></div> 
+                             <div class="h-6 w-px bg-rose-200"></div> 
+                             <div class="flex flex-col items-center"><span class="text-[10px] font-normal text-rose-500">收腰</span><span>+273%</span></div> 
+                             <div class="h-6 w-px bg-rose-200"></div> 
+                             <div class="flex flex-col items-center"><span class="text-[10px] font-normal text-rose-500">正肩</span><span>+142%</span></div> 
+                         </div> 
+                     </div> 
+                 </div> 
+             </div> 
+ 
+             <!-- Card 3: Sports Training (Blue) --> 
+             <div class="trend-card border-blue-200 relative"> 
+                 <div class="h-1.5 w-full bg-blue-600 absolute top-0 left-0"></div> 
+                 
+                 <!-- Card Header --> 
+                 <div class="p-5 pb-3 border-b border-blue-50 bg-blue-50/30"> 
+                     <div class="flex justify-between items-start mb-2"> 
+                         <div class="p-2 bg-blue-100 rounded-lg text-blue-700"> 
+                             <!-- Icon: Stopwatch/Timer --> 
+                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> 
+                         </div> 
+                         <span class="tag-pill bg-blue-100 text-blue-800">Cash Cow</span> 
+                     </div> 
+                     <h2 class="text-xl font-bold text-gray-900">专业运动硬核机能</h2> 
+                     <p class="text-xs text-gray-500 font-medium mt-1">Pro Sports Hardcore Function</p> 
+ 
+                     <!-- Keywords --> 
+                     <div class="flex flex-wrap gap-1.5 mt-2"> 
+                         <span class="px-2 py-0.5 rounded text-[10px] bg-white border border-blue-200 text-blue-700 font-bold">运动 Sport</span> 
+                         <span class="px-2 py-0.5 rounded text-[10px] bg-white border border-blue-200 text-blue-700 font-bold">训练 Training</span> 
+                         <span class="px-2 py-0.5 rounded text-[10px] bg-white border border-blue-200 text-blue-700 font-bold">机能效率 Efficiency</span> 
+                     </div> 
+                 </div> 
+ 
+                 <!-- Card Body --> 
+                 <div class="p-5 flex-1 flex flex-col gap-3"> 
+                     <!-- Concept --> 
+                     <div> 
+                         <div class="text-xs font-bold text-blue-600 uppercase mb-1">Core Concept</div> 
+                         <p class="text-xs text-gray-700 leading-snug font-medium"> 
+                             回归动作效率。聚焦高频训练，拒绝低存在感，强调稳固性与排汗效率。 
+                         </p> 
+                     </div> 
+ 
+                     <!-- Design Details (Structured) --> 
+                     <div class="flex-1"> 
+                         <div class="text-xs font-bold text-gray-400 uppercase mb-2">Design Details</div> 
+                         
+                         <div class="design-point border-blue-400"> 
+                             <div class="point-title">极致排汗 (Wicking)</div> 
+                             <div class="point-subtitle">速干面料 / 网眼肌理 / 背部汗区管理</div> 
+                         </div> 
+ 
+                         <div class="design-point border-blue-400"> 
+                             <div class="point-title">活动结构 (Mobility)</div> 
+                             <div class="point-subtitle">腋下三角裁片 / 高弹袖窿 / 3D剪裁</div> 
+                         </div> 
+ 
+                         <div class="design-point border-blue-400"> 
+                             <div class="point-title">稳固领台 (Stable Collar)</div> 
+                             <div class="point-subtitle">POLO领尖暗扣防乱飞 / 按扣门襟单手开合</div> 
+                         </div> 
+                         
+                         <div class="design-point border-blue-400"> 
+                             <div class="point-title">安全细节 (Safety)</div> 
+                             <div class="point-subtitle">360° 可视化反光 / 夜练安全保障</div> 
+                         </div> 
+                     </div> 
+ 
+                     <!-- Data Validation --> 
+                     <div class="bg-blue-50 rounded-lg p-2 border border-blue-100 mt-auto"> 
+                         <div class="text-[10px] font-bold text-blue-800 uppercase mb-1">Market Position (25SS)</div> 
+                         <div class="flex justify-between items-center"> 
+                             <div> 
+                                 <div class="text-[10px] text-blue-500">训练款占比</div> 
+                                 <div class="text-xl font-black text-blue-700">~55%</div> 
+                             </div> 
+                             <div class="text-right"> 
+                                 <div class="text-[10px] text-blue-500">稳健增长</div> 
+                                 <div class="text-xl font-black text-blue-700">+37%<span class="text-sm font-normal text-blue-500">~60%</span></div> 
+                             </div> 
+                         </div> 
+                     </div> 
+                 </div> 
+             </div> 
+ 
+         </div> 
+     </div> 
+ 
+ </body> 
+ </html>

@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}LandPPT 2.0 Lab{% endblock %}
+
+{% block extra_css %}
+<style>
+.v2-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 20px;
+}
+
+.v2-card {
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+    padding: 16px;
+}
+
+.v2-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+}
+
+.v2-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.v2-btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #111;
+    background: #111;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.v2-btn.secondary {
+    background: #fff;
+    color: #111;
+}
+
+.v2-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.v2-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.v2-stat {
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px;
+    background: #fafafa;
+}
+
+.v2-stat .label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.v2-stat .value {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.v2-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+}
+
+.v2-html {
+    width: 100%;
+    height: 380px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.v2-raw {
+    width: 100%;
+    min-height: 180px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px;
+    background: #0b1020;
+    color: #d5def5;
+    font-size: 12px;
+    overflow: auto;
+}
+
+.v2-hidden {
+    display: none;
+}
+
+@media (max-width: 980px) {
+    .v2-grid {
+        grid-template-columns: 1fr;
+    }
+    .v2-meta {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="v2-grid">
+    <section class="v2-card">
+        <h3>LandPPT 2.0 Pipeline</h3>
+        <div class="form-group">
+            <label for="v2-topic">主题</label>
+            <input id="v2-topic" type="text" placeholder="例如：2026 产品战略发布" />
+        </div>
+        <div class="form-group">
+            <label for="v2-scenario">场景</label>
+            <select id="v2-scenario">
+                <option value="general">通用</option>
+                <option value="business">商业汇报</option>
+                <option value="technology">技术展示</option>
+                <option value="analysis">数据分析</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="v2-language">语言</label>
+            <select id="v2-language">
+                <option value="zh">中文</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="v2-max-slides">生成页数（V2）</label>
+            <input id="v2-max-slides" type="number" min="1" max="20" value="3" />
+        </div>
+        <div class="form-group">
+            <label for="v2-requirements">补充要求</label>
+            <textarea id="v2-requirements" rows="5" placeholder="例如：偏极简、强调图表、避免大段文本"></textarea>
+        </div>
+        <div class="form-group">
+            <label>
+                <input id="v2-use-template" type="checkbox" checked />
+                先生成 AI 模板
+            </label>
+        </div>
+        <div class="v2-actions">
+            <button id="v2-run" class="v2-btn">运行 V2 闭环</button>
+            <button id="v2-clear" class="v2-btn secondary">清空结果</button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="v2-progress" class="progress-container">
+            <div class="progress-bar-bg">
+                <div id="v2-progress-bar" class="progress-bar-fill"></div>
+            </div>
+            <div id="v2-progress-text" class="progress-text">
+                <span class="percentage">0%</span> - 等待开始...
+            </div>
+        </div>
+
+        <p id="v2-status" style="margin-top:12px;font-size:13px;color:var(--text-secondary);">等待运行...</p>
+    </section>
+
+    <section class="v2-card">
+        <h3>运行结果</h3>
+
+        <div id="v2-result" class="v2-hidden">
+            <div class="v2-meta" id="v2-metrics"></div>
+
+            <h4 style="margin-top: 16px;">大纲</h4>
+            <ol class="v2-list" id="v2-outline"></ol>
+
+            <h4 style="margin-top: 16px;">告警 / 降级信息</h4>
+            <ul class="v2-list" id="v2-warnings"></ul>
+
+            <h4 style="margin-top: 16px;">最终 HTML 预览</h4>
+            <iframe id="v2-preview" class="v2-html" title="V2 Preview"></iframe>
+
+            <h4 style="margin-top: 16px;">原始响应</h4>
+            <pre id="v2-raw" class="v2-raw"></pre>
+        </div>
+
+        <div id="v2-empty" style="padding: 30px; color: var(--text-secondary);">
+            运行后将显示 V2 输出。
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="/static/js/pages/v2Lab.js?v=20260208-1"></script>
+{% endblock %}

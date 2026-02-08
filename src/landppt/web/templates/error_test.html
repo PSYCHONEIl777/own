@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>错误处理测试 - LandPPT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .test-section {
+            margin-bottom: 30px;
+        }
+
+        .test-section h2 {
+            color: #444;
+            font-size: 18px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .test-button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .test-button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .test-button:active {
+            transform: translateY(0);
+        }
+
+        .test-button.success {
+            background: #4caf50;
+            box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+        }
+
+        .test-button.success:hover {
+            background: #45a049;
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .info-box p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 13px;
+            color: #d63384;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🧪 错误处理测试</h1>
+        <p class="subtitle">测试 LandPPT 统一错误处理系统</p>
+
+        <div class="test-section">
+            <h2>📊 后端错误测试</h2>
+            <div class="button-grid">
+                <button class="test-button" onclick="testAIError()">AI 服务错误</button>
+                <button class="test-button" onclick="testValidationError()">验证错误</button>
+                <button class="test-button" onclick="testNotFound()">未找到错误</button>
+                <button class="test-button" onclick="testTimeout()">超时错误</button>
+                <button class="test-button" onclick="testBusinessError()">业务逻辑错误</button>
+                <button class="test-button" onclick="testGeneralException()">普通异常</button>
+                <button class="test-button success" onclick="testSuccess()">成功响应</button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>💬 前端通知测试</h2>
+            <div class="button-grid">
+                <button class="test-button" onclick="showTestError()">错误通知</button>
+                <button class="test-button success" onclick="showTestSuccess()">成功通知</button>
+                <button class="test-button" style="background:#ff9800" onclick="showTestWarning()">警告通知</button>
+                <button class="test-button" style="background:#2196f3" onclick="showTestInfo()">信息通知</button>
+                <button class="test-button" onclick="showTestErrorWithDetails()">带详情的错误</button>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <p><strong>使用说明：</strong></p>
+            <p>1. 点击上面的按钮测试各种错误类型</p>
+            <p>2. 查看右上角的通知展示效果</p>
+            <p>3. 打开浏览器控制台查看错误 ID 和详细信息</p>
+            <p>4. 成功的测试会显示绿色通知</p>
+        </div>
+    </div>
+
+    <!-- 引入错误处理系统 -->
+    <script src="/static/error-handler.js"></script>
+
+    <script>
+        // ========== 后端错误测试 ==========
+
+        async function testAIError() {
+            try {
+                await fetchWithErrorHandling('/api/test/errors/ai-error', {}, 'ai_error_test');
+            } catch (e) {
+                console.log('AI error test completed');
+            }
+        }
+
+        async function testValidationError() {
+            try {
+                await fetchWithErrorHandling('/api/test/errors/validation-error', {}, 'validation_error_test');
+            } catch (e) {
+                console.log('Validation error test completed');
+            }
+        }
+
+        async function testNotFound() {
+            try {
+                await fetchWithErrorHandling('/api/test/errors/not-found', {}, 'not_found_test');
+            } catch (e) {
+                console.log('Not found error test completed');
+            }
+        }
+
+        async function testTimeout() {
+            try {
+                await fetchWithErrorHandling('/api/test/errors/timeout', {}, 'timeout_test');
+            } catch (e) {
+                console.log('Timeout error test completed');
+            }
+        }
+
+        async function testBusinessError() {
+            try {
+                await fetchWithErrorHandling('/api/test/errors/business-error', {}, 'business_error_test');
+            } catch (e) {
+                console.log('Business error test completed');
+            }
+        }
+
+        async function testGeneralException() {
+            try {
+                await fetchWithErrorHandling('/api/test/errors/general-exception', {}, 'general_exception_test');
+            } catch (e) {
+                console.log('General exception test completed');
+            }
+        }
+
+        async function testSuccess() {
+            try {
+                const data = await fetchWithErrorHandling('/api/test/errors/success', {}, 'success_test');
+                showSuccessNotification(data.message);
+                console.log('Success test:', data);
+            } catch (e) {
+                console.log('Success test failed');
+            }
+        }
+
+        // ========== 前端通知测试 ==========
+
+        function showTestError() {
+            showErrorNotification('这是一个测试错误通知', {
+                errorId: 'test_' + Date.now(),
+                errorCode: 'TEST_ERROR'
+            });
+        }
+
+        function showTestSuccess() {
+            showSuccessNotification('操作成功完成！这是一个成功通知示例');
+        }
+
+        function showTestWarning() {
+            showWarningNotification('这是一个警告通知，请注意！');
+        }
+
+        function showTestInfo() {
+            showInfoNotification('这是一个信息提示通知');
+        }
+
+        function showTestErrorWithDetails() {
+            showErrorNotification('这是一个带详细信息的错误', {
+                details: JSON.stringify({
+                    provider: 'test_provider',
+                    model: 'test_model',
+                    request_id: 'req_123456',
+                    timestamp: new Date().toISOString()
+                }, null, 2),
+                errorId: 'err_test_' + Date.now(),
+                errorCode: 'DETAILED_ERROR_TEST'
+            });
+        }
+
+        // 页面加载完成提示
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showInfoNotification('错误处理测试页面已加载完成，点击按钮开始测试');
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>
